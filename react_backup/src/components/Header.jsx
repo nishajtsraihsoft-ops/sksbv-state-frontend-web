@@ -373,30 +373,52 @@ const Header = () => {
 
       <style>{`
         .header {
-          background: rgba(255, 255, 255, 0.96);
-          backdrop-filter: blur(14px);
-          -webkit-backdrop-filter: blur(14px);
-          border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-          height: 76px;
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          background: rgba(255, 255, 255, 0.94);
+          backdrop-filter: blur(16px) saturate(180%);
+          -webkit-backdrop-filter: blur(16px) saturate(180%);
+          border-bottom: 1px solid rgba(13, 131, 253, 0.08);
+          height: 74px;
+          padding: 0 !important;
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           z-index: 1000;
         }
+        .header .header-container {
+          background: transparent !important;
+          box-shadow: none !important;
+          border-radius: 0 !important;
+          padding: 0 18px !important;
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
         .header-scrolled {
-          background: rgba(255, 255, 255, 0.98) !important;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07) !important;
-          height: 68px;
+          background: rgba(255, 255, 255, 0.92) !important;
+          backdrop-filter: blur(20px) saturate(180%) !important;
+          -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+          border-bottom: 1px solid rgba(13, 131, 253, 0.14) !important;
+          box-shadow: 0 8px 30px rgba(1, 41, 112, 0.08) !important;
+          height: 66px !important;
+          padding: 0 !important;
+        }
+        .header-scrolled .header-container {
+          background: transparent !important;
+          box-shadow: none !important;
+          border: none !important;
+          border-radius: 0 !important;
+          padding: 0 18px !important;
         }
         .header.header-over-hero {
           background: transparent !important;
           border-bottom: none !important;
           backdrop-filter: none !important;
           -webkit-backdrop-filter: none !important;
+          padding: 12px 0 !important;
         }
         .header.header-over-hero .header-container {
           background: rgba(3, 15, 34, 0.35) !important;
           backdrop-filter: blur(10px) !important;
           -webkit-backdrop-filter: blur(10px) !important;
           border: 1px solid rgba(255, 255, 255, 0.16) !important;
+          border-radius: 50px !important;
+          padding: 6px 20px !important;
           box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
         }
         .header.header-over-hero .brand-title {
