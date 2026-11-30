@@ -63,7 +63,7 @@ const legacyData = [
         period: "2024 – Present",
         president: "Panakkad Sayyid Miyas Ali Shihab Thangal (2024–Present)",
         secretary: "Harshad Kuttikkadavu (2024–Present)",
-        treasurer: "Sayyid Ali Unais Jamalul Laili (2024–Present)"
+        treasurer: "Sayyid Ali Unais Jamalul Laili Thangal (2024–Present)"
     }
 ];
 
