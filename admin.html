@@ -326,7 +326,21 @@
       return localStorage.getItem('token');
     }
 
-    function checkAuth() {
+    function handleAuthFailure(message) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      if (addModalInstance) addModalInstance.hide();
+      checkAuth();
+      if (message) {
+        const errEl = document.getElementById('login-error');
+        if (errEl) {
+          errEl.textContent = message;
+          errEl.classList.remove('d-none');
+        }
+      }
+    }
+
+    async function checkAuth() {
       const token = getAuthToken();
       const loginView = document.getElementById('login-view');
       const dashboardView = document.getElementById('dashboard-view');
@@ -334,6 +348,19 @@
       const loggedUser = document.getElementById('logged-username');
 
       if (token) {
+        // Validate existing JWT token against protected endpoint
+        try {
+          const verifyResp = await fetch(`${API_BASE}api/admin/data`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (verifyResp.status === 401 || verifyResp.status === 403) {
+            handleAuthFailure('Your session expired or is invalid. Please log in again.');
+            return;
+          }
+        } catch (_) {
+          // Proceed to loadResourceData if offline/network error
+        }
+
         loginView.classList.add('d-none');
         dashboardView.classList.remove('d-none');
         authControls.classList.remove('d-none');
@@ -380,14 +407,14 @@
             });
 
             const data = await resp.json().catch(() => ({}));
-            if (resp.ok) {
-              const token = data.token || data.access || data.access_token || data.key || 'authenticated';
+            const token = data.token || data.access || data.access_token || data.jwt || data.key;
+            if (resp.ok && token) {
               localStorage.setItem('token', token);
               localStorage.setItem('user', JSON.stringify({ username }));
               success = true;
               break;
             } else {
-              lastError = data.error || data.detail || (typeof data === 'string' ? data : 'Authentication failed.');
+              lastError = data.error || data.detail || (resp.ok ? 'No JWT token returned by server.' : 'Authentication failed.');
             }
           } catch (err) {
             lastError = err.message || 'Cannot connect to backend server.';
@@ -610,9 +637,11 @@
           addModalInstance.hide();
           showAlert('Item successfully created!', 'success');
           loadResourceData(activeResource);
+        } else if (resp.status === 401 || resp.status === 403) {
+          handleAuthFailure('Session expired or unauthorized (403 Forbidden). Please log in again.');
         } else {
           const err = await resp.json().catch(() => ({}));
-          showAlert(`Failed to create: ${JSON.stringify(err)}`, 'danger');
+          showAlert(`Failed to create: ${err.error || err.detail || resp.statusText}`, 'danger');
         }
       } catch (err) {
         showAlert(`Error: ${err.message}`, 'danger');
@@ -636,6 +665,8 @@
         if (resp.ok || resp.status === 204) {
           showAlert('Item deleted successfully', 'success');
           loadResourceData(activeResource);
+        } else if (resp.status === 401 || resp.status === 403) {
+          handleAuthFailure('Session expired or unauthorized (403 Forbidden). Please log in again.');
         } else {
           showAlert(`Delete failed: HTTP ${resp.status}`, 'danger');
         }
