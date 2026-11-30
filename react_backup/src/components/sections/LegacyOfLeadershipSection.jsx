@@ -26,7 +26,7 @@ const legacyData = [
     {
         period: "2009 – 2011",
         president: "Panakkad Sayyid Munavvarali Shihab Thangal (2009–2011)",
-        secretary: "Rasheed Munder (2009–2011)",
+        secretary: "Rasheed Munderi (2009–2011)",
         treasurer: "Shamsad Saleem (2009–2011)"
     },
     {
